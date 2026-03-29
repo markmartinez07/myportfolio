@@ -1,0 +1,539 @@
+<html>
+<head>
+    <title>My Portfolio | Martinez</title>
+    <style>
+        html, body {
+            margin: 0;
+            padding: 0;
+            height: 100%; 
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #0D1117;
+            color: #E6EDF3;
+            display: flex;
+            flex-direction: column;
+            scroll-behavior: smooth;
+        }
+
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;         
+            background-color: #161B22;
+            padding: 15px 250px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-sizing: border-box;        
+            z-index: 100;               
+            border-bottom: 1px solid #30363D;
+        }
+
+        .name{
+            color: #E6EDF3;
+            font-weight: bold;
+            font-size: 20px;
+        }
+
+        .navigation{
+            display: flex;
+            gap: 30px;
+        }
+
+        .navigation a{
+            color: #E6EDF3;
+            text-decoration: none;
+            font-size: 20px;    
+            transition: 0.3s;
+        }
+
+        .navigation a:hover{
+            color: #58A6FF;
+            text-shadow: 0 0 8px #58A6FF;
+        }
+
+        section{
+            padding: 100px 50px 50px 50px;
+            min-height: 100vh;
+        }
+
+        .main {
+            flex: 1;
+            padding: 30px;
+            text-align: left;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .main h1{
+            font-size: 60px;
+            font-weight: bold;
+            margin-bottom: 5px;
+            margin-left: 150px;
+        }
+
+        .main h2{
+            font-size: 30px;
+            margin-top: 10px;
+            color: #58A6FF;
+            margin-bottom: 5px;
+            margin-left: 150px;
+        }
+
+        .tagline{
+            margin-top: 10px;
+            font-size: 20px;
+            font-weight: normal;
+            margin-left: 150px;
+        }
+
+        .box {
+            margin-right: 150px;
+            width: 400px;   
+            height: 400px;        
+            border: 1px solid #30363D;
+            padding: 20px;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: linear-gradient(145deg, #161B22, #0D1117);
+            border-radius: 15px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.5);
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .box h4{
+            margin: 5px 0;
+            font-size: 20px;
+        }
+
+        .box p{
+            margin: 0 0 15px 0;
+            font-size: 13px;
+            color: #8B949E;
+        }
+
+        .gridContainer{
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: 1fr 1fr;
+            gap: 10px;
+            width: 100%;
+            height: 100%;
+            justify-items: center;
+            align-items: center;
+        }
+
+        .gridItem{
+            background-color: #0D1117;
+            border: 1px solid #30363D;
+            border-radius: 12px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: 0.3s;
+            width: 100%;
+            height: 100%;
+            position: relative;
+        }
+
+        .gridItem:hover{
+            border-color: #58A6FF;
+            background-color: #1C2330;
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(88,166,255,0.2);
+        }
+
+        .gridItem img{
+            width: 50px;
+            height: 50px;
+            filter: brightness(0) invert(1);
+        }
+
+        .gridItem span{
+            position: absolute;
+            bottom: 5px;
+            font-size: 10px;
+            color: #8B949E;
+        }
+
+        .aboutme {
+            display: flex;
+            gap: 40px;
+            align-items: flex-start;
+            padding: 150px 50px 50px 50px;
+        }
+
+        .imageBox img {
+            width: 55%;
+            max-width: 800px;
+            padding-left: 70px;
+        }
+
+        .aboutContent {
+            width: 45%;
+            display: flex;
+            flex-direction: column;
+            padding-right: 30px;
+        }
+
+        .aboutContent h1 {
+            margin: 0 0 10px 0;
+            font-size: 50px;
+            font-weight: bold;
+        }
+
+        .aboutContent p {
+            margin: 0;
+            font-size: 20px;
+            line-height: 1.6;
+        }
+
+        .boxContainer {
+            display: flex;
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        .boxes{
+            text-decoration: none;
+            color: #E6EDF3;
+            background-color: #161B22;
+            border: 1px solid #58A6FF;
+            border-radius: 5px;
+            padding: 15px 25px;
+            transition: 0.3s;
+        }
+
+        .boxes:hover{
+            background-color: #1C2330;
+            text-shadow: 0 0 8px #58A6FF;
+        }
+
+        .imageProj{
+            display: flex;
+            gap: 40px;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            padding: 40px;
+            justify-content: center;
+        }
+
+        .projectItem{
+            min-width: 320px;
+            height: 550px;
+            scroll-snap-align: center;
+            transition: 0.3s;
+            opacity: 0.6;
+            transform: scale(0.85);
+            background-color: #161B22;
+            border: 1px solid #30363D;
+            border-radius: 12px;
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .projectItem:hover{
+            opacity: 1;
+            transform: scale(1) rotate(1deg);
+            border-color: #58A6FF;
+            box-shadow: 0 0 15px rgba(88,166,255,0.3);
+        }
+
+        .projectItem img{
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        .projectText{
+            margin-top: 15px;
+            background-color: #0D1117;
+            padding: 15px;
+            border-radius: 10px;
+            border: 1px solid #30363D;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .projectText h3{
+            margin: 0 0 10px 0;
+        }
+
+        .projectText p{
+            margin: 5px 0;
+            font-size: 14px;
+            color: #8B949E;
+        }
+
+        .lang{
+            display: inline-block;
+            background-color: rgba(88,166,255,0.15);
+            color: #58A6FF;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            margin-bottom: 10px;
+        }
+
+        .techContainer{
+            display:grid;
+            grid-template-columns:repeat(auto-fit, minmax(250px, 1fr));
+            gap:30px;
+            max-width:1200px;
+            margin:0 auto;
+            padding-bottom:50px;
+        }
+
+        .techBox{
+            border:1px solid #58A6FF;
+            border-radius:12px;
+            padding:20px;
+            display:flex;
+            flex-direction:column;
+            gap:10px;
+        }
+
+        .techBox h3{
+            margin:0 0 10px 0;
+        }
+
+        @media (max-width: 1024px){
+            .header{
+                padding:15px 40px;
+            }
+            .main h1, .main h2, .tagline{
+                margin-left:0;
+            }
+            .box{
+                margin-right:0;
+            }
+        }
+
+        @media (max-width: 768px){
+            .header{
+                flex-direction:column;
+                gap:10px;
+                padding:15px 20px;
+            }
+            .navigation{
+                flex-wrap:wrap;
+                justify-content:center;
+                gap:15px;
+            }
+            .main{
+                flex-direction:column;
+                text-align:center;
+                gap:30px;
+            }
+            .main div{
+                max-width:100% !important;
+            }
+            .main h1{
+                font-size:40px;
+            }
+            .main h2{
+                font-size:22px;
+            }
+            .tagline{
+                font-size:16px;
+            }
+            .box{
+                width:100%;
+                height:auto;
+            }
+            .aboutme{
+                flex-direction:column;
+                padding:120px 20px 50px 20px;
+                align-items:center;
+            }
+            .imageBox img{
+                width:100%;
+                padding-left:0;
+            }
+            .aboutContent{
+                width:100%;
+                padding:0;
+                text-align:center;
+            }
+            section{
+                padding:120px 20px 50px 20px;
+            }
+        }
+
+        @media (max-width: 480px){
+            .main h1{
+                font-size:32px;
+            }
+            .main h2{
+                font-size:18px;
+            }
+            .tagline{
+                font-size:14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="name">Martinez, Mark Brent B.</div>
+        <div class="navigation">
+            <a href="#home">Home</a>
+            <a href="#about">About Me</a>
+            <a href="#proj">Projects</a>
+            <a href="#techStack">Tech Stack</a>
+        </div>
+    </div>
+
+    <section id="home" class="main">
+        <div style="max-width: 60%;">
+            <h1>Hello, I'm Mark Brent</h1>
+            <h2>Future Cyber Security Software Developer</h2>
+            <p class="tagline">Aspiring cybersecurity specialist focused on protecting digital systems.</p>
+            <p class="tagline">Building skills to defend against evolving threats.</p>
+        </div>
+
+        <div class="box">
+            <h4>Contact me</h4>
+            <p>Let's do our best</p>
+            <div class="gridContainer">
+                <a href="https://github.com/markmartinez07" target="_blank" class="gridItem">
+                    <img src="social.png">
+                    <span>GitHub</span>
+                </a>
+                <a href="https://www.facebook.com/markbrent.martinez.3" target="_blank" class="gridItem">
+                    <img src="facebook.png">
+                    <span>Facebook</span>
+                </a>
+                <a href="https://www.linkedin.com/in/mark-brent-martinez-81a8673b9/" target="_blank" class="gridItem">
+                    <img src="linkedin.png">
+                    <span>LinkedIn</span>
+                </a>
+                <a href="mailto:markmartinezzz77@gmail.com" target="_blank" class="gridItem">
+                    <img src="mail.png">
+                    <span>Email</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="aboutme">
+        <div class="imageBox">
+            <img src="me.jpg">
+        </div>
+
+        <div class="aboutContent">
+            <h1>About me</h1>
+            <p>
+                Hi, my name is Mark Brent Martinez, and I'm an Information Technology student from STI College Malolos, Philippines.<br>
+                I have experience in web development and have built some projects using Java, C#, and HTML.<br>
+                I'm skilled in problem-solving and creating user-friendly web designs.<br>
+                In my free time, I enjoy practicing code and exploring cybersecurity trends.<br>
+                I hope to grow as a software developer and contribute to projects that make technology more accessible.
+            </p>
+
+        </div>
+    </section>
+
+    <section id="proj">
+        <h1 style="text-align:center;">Projects</h1>
+        <p style="text-align:center;">My current projects as a student</p>
+
+        <div class="imageProj">
+
+            <div class="projectItem">
+                <img src="airplane.jpg">
+                <div class="projectText">
+                    <div>
+                        <h3>Airplane System</h3>
+                        <span class="lang">Java</span>
+                        <p>Flight booking system for managing passengers with efficient scheduling and user-friendly interface.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="projectItem">
+                <img src="piantshop.jpg">
+                <div class="projectText">
+                    <div>
+                        <h3>Paint Shop</h3>
+                        <span class="lang">C#</span>
+                        <p>Inventory and sales management system designed to track products and streamline transactions.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="projectItem">
+                <img src="continue.jpg">
+                <div class="projectText">
+                    <div>
+                        <h3>Future Project</h3>
+                        <span class="lang">HTML</span>
+                        <p>Modern UI/UX focused web design project aimed at improving user experience and accessibility.</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="techStack">
+        <h1 style="text-align:center;">Tech Stack</h1>
+        <p style="text-align:center;">The tools and technologies I use</p>
+        <div class="techContainer">
+            <div class="techBox">
+                <h3>Frontend</h3>
+                <span class="lang">HTML</span>
+                <span class="lang">CSS</span>
+                <span class="lang">FlutterFlow</span>
+            </div>
+            <div class="techBox">
+                <h3>Backend</h3>
+                <span class="lang">Java</span>
+                <span class="lang">C#</span>
+            </div>
+            <div class="techBox">
+                <h3>Database</h3>
+                <span class="lang">MySQL</span>
+            </div>
+        </div>
+    </section>
+
+    <button id="topBtn" style="position:fixed;bottom:30px;right:30px;padding:10px 15px;background:#58A6FF;color:#0D1117;border:none;border-radius:5px;cursor:pointer;display:none;">Top</button>
+
+    <script>
+        const sections = document.querySelectorAll('section');
+        const options = { threshold: 0.1 };
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if(entry.isIntersecting){
+                    entry.target.style.opacity = 1;
+                    entry.target.style.transform = 'translateY(0)';
+                    entry.target.style.transition = 'all 0.8s ease-out';
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, options);
+        sections.forEach(section => {
+            section.style.opacity = 0;
+            section.style.transform = 'translateY(30px)';
+            observer.observe(section);
+        });
+
+        const topBtn = document.getElementById('topBtn');
+        window.onscroll = () => { topBtn.style.display = window.scrollY > 300 ? 'block' : 'none'; };
+        topBtn.onclick = () => window.scrollTo({top:0, behavior:'smooth'});
+    </script>
+</body>
+</html>
